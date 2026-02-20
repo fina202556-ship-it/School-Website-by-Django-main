@@ -1,0 +1,201 @@
+/* ================= HERO BANNER ================= */
+.admission-hero {
+    height: 55vh;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    margin: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    height: 100%;
+    background: rgba(236, 233, 233, 0.027);
+    backdrop-filter: blur(1px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+}
+
+.hero-overlay h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero-overlay p {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* ================= PAGE ================= */
+.admission-page {
+    padding: 80px 10%;
+}
+
+/* ================= GLASS BOX ================= */
+.info-box {
+    margin-bottom: 50px;
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(83, 218, 184, 0.699);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 40px rgba(231, 225, 225, 0);
+    transition: all 0.4s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(207, 89, 89, 0.28);
+}
+
+/* ================= TABLE ================= */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.info-table th {
+    padding: 14px;
+    background: rgba(255,255,255,0.35);
+    font-weight: 600;
+}
+
+.info-table td {
+    padding: 14px;
+    background: rgba(255,255,255,0.18);
+    transition: all 0.35s ease;
+}
+
+.info-table tr:hover td {
+    background: rgba(255,255,255,0.35);
+    transform: scale(1.01);
+}
+
+/* ================= EVENTS ================= */
+.event-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.event-list li {
+    padding: 10px 0;
+    position: relative;
+    padding-left: 22px;
+}
+
+.event-list li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #0a7cff;
+}
+
+/* ================= ACTION ================= */
+.action-box {
+    text-align: center;
+}
+
+.apply-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#0a7cff,#00c6ff);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.4s ease;
+}
+
+.apply-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    .hero-overlay h1 {
+        font-size: 30px;
+    }
+}
+/* ================= 3D APPLY BUTTON ================= */
+.apply-btn-3d {
+    position: relative;
+    padding: 18px 45px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg,#ff0080,#7928ca,#00c6ff);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: all 0.25s ease;
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.4),
+        0 0 25px rgba(255,0,200,0.6);
+    overflow: hidden;
+}
+
+/* glow animation */
+.apply-btn-3d::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    background: linear-gradient(
+        45deg,
+        #ff0000,
+        #ff00ff,
+        #00ffff,
+        #00ff00,
+        #ffff00
+    );
+    z-index: -1;
+    filter: blur(15px);
+    opacity: 0.8;
+    animation: neonGlow 4s linear infinite;
+}
+
+@keyframes neonGlow {
+    0% { filter: blur(10px) hue-rotate(0deg); }
+    100% { filter: blur(10px) hue-rotate(360deg); }
+}
+
+/* hover = floating */
+.apply-btn-3d:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.5),
+        0 0 40px rgba(0,255,255,0.9);
+}
+
+/* click effect */
+.apply-btn-3d:active {
+    transform: translateY(4px) scale(0.96);
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.6);
+}
+
+/* ripple click animation */
+.apply-btn-3d span {
+    position: relative;
+    z-index: 1;
+}
+
+.apply-btn-3d:active span {
+    animation: clickPop 0.3s ease;
+}
+
+@keyframes clickPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}

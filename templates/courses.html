@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Courses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<style>
+
+/* ================= HERO ================= */
+#courses-hero {
+    padding: 80px 8%;
+    text-align: center;
+    background: #f5f8ff;
+}
+#courses-hero h2 {
+    font-size: 36px;
+    color: #003366;
+    margin-bottom: 15px;
+}
+#courses-hero p {
+    font-size: 18px;
+    color: #333;
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+
+/* ================= FEATURE BOXES ================= */
+.features {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 60px 8%;
+    background: #fff;
+}
+.feature-box {
+    background: #fff;
+    padding: 25px 20px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid #f0f0f0;
+    box-shadow: 0 4px 10px rgba(218, 101, 101, 0.05);
+    position: relative;
+}
+.feature-box:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    border-color: #007bff;
+}
+.feature-box i {
+    font-size: 45px;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+.feature-box h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #003366;
+    font-weight: 600;
+}
+.feature-box p {
+    font-size: 15px;
+    color: #555;
+}
+
+/* ================= POPUP DETAIL ================= */
+.feature-detail {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    max-width: 800px;
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+    z-index: 1000;
+    overflow-y: auto;
+    max-height: 90%;
+}
+.feature-detail img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.feature-detail h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+    color: #003366;
+}
+.feature-detail p {
+    font-size: 17px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* ================= SYLLABUS ================= */
+.syllabus {
+    background: #f5f8ff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.syllabus h4 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #007bff;
+}
+.syllabus ul {
+    list-style: disc inside;
+}
+
+/* ================= CAROUSEL ================= */
+.carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.carousel img {
+    width: 250px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+/* ================= BUTTON ================= */
+.learn-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #007bff;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO WITH BACKGROUND IMAGE -->
+<section id="courses-hero"
+style="background: url('{% static "img/iii.png" %}') center/cover no-repeat;
+padding:130px 5%; text-align:center; color:#fff;">
+
+    <h2>Our Courses</h2>
+    <p>
+        Explore a variety of industry-focused IT courses designed to build
+        your skills and enhance your career prospects.
+    </p>
+</section>
+
+<!-- FEATURE BOXES -->
+<section class="features">
+
+    <div class="feature-box"
+        data-title="Practical Projects"
+        data-img="{% static 'img/tara.jpg' %}"
+        data-desc="Hands-on real world projects."
+        data-syllabus="HTML|CSS|JavaScript|Python|Database"
+        data-images="{% static 'img/prictal1.jpg' %},{% static 'img/practal2.jpg' %}">
+
+        <i class="fa-solid fa-code"></i>
+        <h3>Practical Projects</h3>
+        <p>Hands-on projects to enhance real-world experience.</p>
+    </div>
+
+    <div class="feature-box"
+        data-img="{% static 'img/glob.jpg' %}"
+        data-desc="Learn from industry professionals."
+        data-syllabus="Mentorship|Live Coding|Career Guidance"
+        data-images="{% static 'img/red.jpg' %},{% static 'img/mula.jpg' %}">
+
+        <i class="fa-solid fa-chalkboard-teacher"></i>
+        <h3>Expert Instructors</h3>
+        <p>Learn from certified professionals.</p>
+    </div>
+
+</section>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay"></div>
+<div class="feature-detail" id="feature-detail">
+    <span class="close-btn" id="close-feature">&times;</span>
+    <img id="feature-img">
+    <h3 id="feature-title"></h3>
+    <p id="feature-desc"></p>
+
+    <div class="carousel" id="carousel"></div>
+
+    <div class="syllabus">
+        <h4>Course Syllabus:</h4>
+        <ul id="syllabus-list"></ul>
+    </div>
+
+    <a href="#" class="learn-btn">Enroll Now</a>
+</div>
+
+<script>
+const boxes = document.querySelectorAll('.feature-box');
+const overlay = document.getElementById('overlay');
+const detail = document.getElementById('feature-detail');
+const img = document.getElementById('feature-img');
+const title = document.getElementById('feature-title');
+const desc = document.getElementById('feature-desc');
+const carousel = document.getElementById('carousel');
+const syllabusList = document.getElementById('syllabus-list');
+const closeBtn = document.getElementById('close-feature');
+
+boxes.forEach(box => {
+    box.onclick = () => {
+        img.src = box.dataset.img;
+        title.textContent = box.dataset.title;
+        desc.textContent = box.dataset.desc;
+
+        carousel.innerHTML = "";
+        box.dataset.images.split(',').forEach(src => {
+            const image = document.createElement('img');
+            image.src = src;
+            carousel.appendChild(image);
+        });
+
+        syllabusList.innerHTML = "";
+        box.dataset.syllabus.split('|').forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            syllabusList.appendChild(li);
+        });
+
+        overlay.style.display = "block";
+        detail.style.display = "block";
+    }
+});
+
+closeBtn.onclick = overlay.onclick = () => {
+    overlay.style.display = "none";
+    detail.style.display = "none";
+};
+</script>
+
+{% endblock %}

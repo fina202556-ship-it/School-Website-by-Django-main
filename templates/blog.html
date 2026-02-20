@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}Blog{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= RESET ================= */
+* {
+    margin: -4px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= COMMON ================= */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f6f7fb;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* ================= PAGE HEADER ================= */
+.page-header {
+    background: linear-gradient(135deg, #0b2545, #123d6a);
+    color: #fff;
+    padding: 55px 0;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.breadcrumb {
+    font-size: 10px;
+    opacity: 0.9;
+}
+
+/* ================= BLOG FILTER ================= */
+.blog-filter {
+    padding: 60px 0;
+    background: #f6f7fb;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 45px;
+    color: #1d1d1d;
+}
+
+/* ================= FILTER FORM ================= */
+.filter-form {
+    background: #ffffff;
+    padding: 45px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.filter-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: #0b2545;
+}
+
+/* ================= BUTTONS ================= */
+.filter-buttons {
+    margin-top: 35px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn-search {
+    background: #0b2545;
+    color: #fff;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-search:hover {
+    background: #123d6a;
+}
+
+.btn-reset {
+    background: transparent;
+    color: #0b2545;
+    border: 2px solid #0b2545;
+    padding: 11px 30px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-reset:hover {
+    background: #0b2545;
+    color: #fff;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 26px;
+    }
+
+    .filter-form {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-buttons {
+        flex-direction: column;
+    }
+
+    .btn-search,
+    .btn-reset {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+
+<!-- ===== PAGE HEADER ===== -->
+<section class="page-header">
+    <div class="container">
+        <h1>Core Resource Hub</h1>
+        <div class="breadcrumb">
+            / <span>Blog</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BLOG FILTER SECTION ===== -->
+<section class="blog-filter">
+    <div class="container">
+
+        <h2 class="page-title">Core Resources Blog</h2>
+
+        <form class="filter-form" method="get">
+
+            <div class="filter-grid">
+
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select name="category">
+                        <option value="">Select an Option...</option>
+                        <option value="web">Web Development</option>
+                        <option value="accessibility">Accessibility</option>
+                        <option value="design">Design</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Year</label>
+                    <select name="year">
+                        <option value="">Select an Option...</option>
+                        <option>2026</option>
+                        <option>2025</option>
+                        <option>2024</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Author</label>
+                    <select name="author">
+                        <option value="">Select an Option...</option>
+                        <option>Admin</option>
+                        <option>Editor</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Tags</label>
+                    <select name="tag">
+                        <option value="">Select an Option...</option>
+                        <option>WCAG</option>
+                        <option>CMS</option>
+                        <option>UI/UX</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="filter-buttons">
+                <button type="submit" class="btn-search">Search</button>
+                <button type="reset" class="btn-reset">Reset</button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

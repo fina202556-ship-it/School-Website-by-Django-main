@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}News{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/news.css' %}">
+
+<section class="page-section">
+    <h2 class="section-title">Himalayan IT College Latest News</h2>
+    <p class="section-sub">Stay updated with Himalayan IT College</p>
+
+    <div class="news-container">
+
+        <!-- NEWS 1 -->
+        <div class="news-card">
+            <img src="{% static 'img/yyy.jpg' %}" alt="Academic Session">
+
+            <div class="news-glass">
+                <h3>New Academic Session Started</h3>
+                <span class="news-date">Jan 16, 2026</span>
+
+                <p class="short">
+                    We are excited to welcome students to the new academic session.
+                </p>
+
+                <div class="news-more">
+                    <p>
+                        A new college academic session signifies a fresh start.
+                        Students should review the academic calendar, connect with advisors,
+                        organize schedules, set academic goals, engage in campus activities,
+                        and manage time efficiently throughout the academic year.
+                    </p>
+                </div>
+
+                <span class="read-more">Read More</span>
+
+                <a href="{% url 'mainWebsiteApp:academic_session' %}" class="more-news-btn">
+                    Visit Academic Session →
+                </a>
+            </div>
+        </div>
+
+        <!-- NEWS 2 -->
+        <div class="news-card">
+            <img src="{% static 'img/sport.jpg' %}" alt="Sports Day">
+
+            <div class="news-glass">
+                <h3>Annual Sports Day</h3>
+                <span class="news-date">Jan 10, 2026</span>
+
+                <p class="short">
+                    Students participated enthusiastically in our sports event.
+                </p>
+
+                <div class="news-more">
+                    <p>
+                        Annual Sports Day features track events, field events,
+                        team sports, indoor games, and concludes with medal
+                        distribution promoting teamwork and fitness.
+                    </p>
+                </div>
+
+                <span class="read-more">Read More</span>
+
+                <a href="{% url 'mainWebsiteApp:sports_day' %}" class="more-news-btn">
+                    View Sports Day →
+                </a>
+            </div>
+        </div>
+
+        <!-- NEWS 3 -->
+        <div class="news-card">
+            <img src="{% static 'img/vvv.jpg' %}" alt="Admission Open">
+
+            <div class="news-glass">
+                <h3>Admission Open 2026</h3>
+                <span class="news-date">Jan 05, 2026</span>
+
+                <p class="short">
+                    Admissions are now open for new students.
+                </p>
+
+                <div class="news-more">
+                    <p>
+                        Admissions are open for IT and technical programs.
+                        Students can apply online, check eligibility,
+                        explore courses, and begin their academic journey
+                        with industry-focused learning.
+                    </p>
+                </div>
+
+                <span class="read-more">Read More</span>
+
+                <a href="{% url 'mainWebsiteApp:admission_open' %}" class="more-news-btn">
+                    Apply for Admission →
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script src="{% static 'js/news.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Admissions | Himalayan IT College{% endblock %}
+{% block content %}
+
+<style>
+/* ================== GLOBAL ================== */
+.page-section{padding:0px 1px;}
+h2.title{
+    text-align:center;
+    font-size:36px;
+    color:#0a2a66;
+    margin:60px 0 25px;
+    font-weight:700;
+}
+p.center{text-align:center;color:#555;font-size:17px}
+
+/* ================== HERO ================== */
+.hero{
+    background:linear-gradient(rgba(49, 146, 238, 0.9),rgba(235, 36, 218, 0.6)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1") center/cover;
+    padding:90px 20px;
+    color:#fff;
+    text-align:center;
+    border-radius:16px;
+}
+.hero h1{font-size:44px}
+.hero p{font-size:18px;margin-top:10px}
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 36px;
+    background:#e63946;
+    color:#fff;
+    border-radius:50px;
+    font-weight:700;
+    text-decoration:none;
+    transition:.4s;
+}
+.btn:hover{background:#c1121f;transform:scale(1.05)}
+
+/* ================== CARD GRID ================== */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+    margin-top:35px;
+}
+.card{
+    background:#fff;
+    padding:28px;
+    border-radius:16px;
+    box-shadow:0 12px 30px rgba(0,0,0,.1);
+    transition:.5s;
+    animation:fadeUp .8s ease forwards;
+}
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+}
+.card h3{color:#0a2a66;margin-bottom:10px}
+.card p,.card li{color:#444;line-height:1.7;font-size:15px}
+
+/* ================== TABLE ================== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:35px;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+}
+th{
+    background:#0077ff;
+    color:#fff;
+    padding:14px;
+}
+td{
+    padding:14px;
+    border-bottom:1px solid #eee;
+    color:#333;
+}
+tr:hover{background:#f1f6ff}
+
+/* ================== PDF ================== */
+.pdf a{
+    display:block;
+    margin:8px 0;
+    font-weight:600;
+    color:#0077ff;
+    text-decoration:none;
+}
+.pdf a:hover{text-decoration:underline}
+
+/* ================== APPLICATIONS (DB) ================== */
+.apps-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:22px;
+    margin-top:28px;
+}
+.app-card{
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.1);
+    transition:.4s;
+}
+.app-card:hover{transform:translateY(-8px); box-shadow:0 20px 45px rgba(0,0,0,.16);}
+.app-photo{
+    height:190px;
+    background:#eef3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.app-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.app-no-photo{
+    color:#0a2a66;
+    font-weight:800;
+}
+.app-body{padding:18px 18px 20px;}
+.app-body h3{margin:0 0 10px; color:#0a2a66;}
+.app-row{margin:6px 0; color:#333; font-size:14px; line-height:1.6;}
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:999px;
+    background:#0077ff;
+    color:#fff;
+    font-weight:700;
+    font-size:12px;
+    margin-top:10px;
+}
+.app-time{color:#777; font-size:12px; margin-top:10px;}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px)}
+    to{opacity:1;transform:translateY(0)}
+}
+</style>
+
+<section class="page-section">
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Admissions Open 2026</h1>
+    <p>Himalayan IT College – Shape Your Future With Technology</p>
+</div>
+
+<!-- ADMISSION PROCESS -->
+<h2 class="title">Admission Process</h2>
+<div class="grid">
+    <div class="card">
+        <h3>Step 1: Application</h3>
+        <p>Fill the application form carefully with correct details.</p>
+    </div>
+    <div class="card">
+        <h3>Step 2: Documents</h3>
+        <p>Submit academic certificates, ID proof and photographs.</p>
+    </div>
+    <div class="card">
+        <h3>Step 3: Entrance / Interview</h3>
+        <p>Entrance test or interview may be conducted.</p>
+    </div>
+    <div class="card">
+        <h3>Step 4: Confirmation</h3>
+        <p>Confirm admission by fee payment after selection.</p>
+    </div>
+</div>
+
+<!-- ELIGIBILITY -->
+<h2 class="title">General Eligibility</h2>
+<div class="grid">
+    <div class="card">
+        <h3>Undergraduate Programs</h3>
+        <ul>
+            <li>10+2 from recognized board</li>
+            <li>Minimum required percentage</li>
+            <li>CUET preferred</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Postgraduate Programs</h3>
+        <ul>
+            <li>Bachelor’s degree</li>
+            <li>Relevant academic background</li>
+            <li>Entrance exam (if applicable)</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Documents Required</h3>
+        <ul>
+            <li>Mark sheets & certificates</li>
+            <li>Citizenship / Passport</li>
+            <li>Passport size photos</li>
+        </ul>
+    </div>
+</div>
+
+<!-- PG -->
+<h2 class="title">PG Admissions (MBA)</h2>
+<div class="grid">
+    <div class="card">
+        <ul>
+            <li>Only Female candidates eligible</li>
+            <li>Bachelor’s Degree with 50% (45% SC/ST)</li>
+            <li>Appearing candidates allowed</li>
+            <li>CUET Roll No mandatory</li>
+            <li>₹1000 Application Fee</li>
+        </ul>
+    </div>
+</div>
+
+<!-- UG -->
+<h2 class="title">UG Admissions (BBA & B.Tech)</h2>
+<div class="grid">
+    <div class="card">
+        <ul>
+            <li>Intermediate (10+2)</li>
+            <li>50% (45% SC/ST)</li>
+            <li>Appearing candidates allowed</li>
+            <li>CUET preferred</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ENGINEERING TABLE -->
+<h2 class="title">Engineering & Technology Eligibility</h2>
+<table>
+<tr>
+<th>Course</th>
+<th>Eligibility</th>
+<th>Compulsory</th>
+<th>Choice Subject</th>
+</tr>
+<tr>
+<td>B.Tech (CS / CSIT / AI)</td>
+<td>10+2 with 45%</td>
+<td>Physics & Mathematics</td>
+<td>Maths / CS / IT / Chemistry</td>
+</tr>
+<tr>
+<td>B.Tech (BI)</td>
+<td>10+2 with 45%</td>
+<td>Physics & Chemistry</td>
+<td>Biology / Mathematics</td>
+</tr>
+<tr>
+<td>Lateral Entry</td>
+<td>Diploma / B.Sc / B.Voc</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</table>
+
+<!-- FEES -->
+<h2 class="title">Fee Structure</h2>
+<div class="pdf center">
+    <a href="{% static 'pdf/mba_fee.pdf' %}" target="_blank">📄 MBA Fee Structure</a>
+    <a href="{% static 'pdf/bba_fee.pdf' %}" target="_blank">📄 BBA Fee Structure</a>
+    <a href="{% static 'pdf/btech_fee.pdf' %}" target="_blank">📄 B.Tech Fee Structure</a>
+</div>
+
+<!-- ================== APPLICATIONS FROM ADMIN (DATABASE) ================== -->
+<h2 class="title">Recent Applications</h2>
+<p class="center">Applications are coming from Django Admin (Database).</p>
+
+{% if applications %}
+  <div class="apps-grid">
+    {% for a in applications %}
+      <div class="app-card">
+        <div class="app-photo">
+          {% if a.photo %}
+            <img src="{{ a.photo.url }}" alt="{{ a.full_name }}">
+          {% else %}
+            <div class="app-no-photo">No Photo</div>
+          {% endif %}
+        </div>
+
+        <div class="app-body">
+          <h3>{{ a.full_name }}</h3>
+          <div class="app-row"><b>Email:</b> {{ a.email }}</div>
+          {% if a.phone %}<div class="app-row"><b>Phone:</b> {{ a.phone }}</div>{% endif %}
+          <div class="app-row"><b>Department:</b> {{ a.department|default:"-" }}</div>
+          <div class="app-row"><b>Subject:</b> {{ a.subject|default:"-" }}</div>
+          <div class="app-row"><b>Preferred Date:</b> {{ a.preferred_date|default:"-" }}</div>
+
+          <span class="badge">Application</span>
+          <div class="app-time">Submitted: {{ a.created_at }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="center">No applications yet.</p>
+{% endif %}
+
+</section>
+
+<div class="footer">
+    © 2026 Himalayan IT College | All Rights Reserved
+</div>
+
+{% endblock %}

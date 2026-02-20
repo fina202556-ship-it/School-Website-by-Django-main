@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+<!-- ================= ABOUT HERO ================= -->
+<section id="about-home"
+style="
+background-image: url('{% static 'img/louda.png' %}');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+padding: 60px 10px;
+text-align: center;
+color: white;
+border-radius: 0;
+margin: 0;
+"
+>
+    <h2>Himalayan IT College</h2>
+    <p>Empowering students with cutting-edge IT skills and hands-on learning experience.</p>
+</section>
+
+<!-- ================= ABOUT CARDS (FLIP) ================= -->
+<section id="about-container">
+
+    <div class="about-card">
+        <div class="about-inner">
+            <div class="about-front">
+                <img src="{% static 'img/vvv.jpg' %}" alt="Our Mission">
+                <h3>Our Mission</h3>
+            </div>
+            <div class="about-back">
+                <h3>Our Mission</h3>
+                <p>
+                    To provide practical IT education and prepare students
+                    for real-world tech challenges.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-card">
+        <div class="about-inner">
+            <div class="about-front">
+                <img src="{% static 'img/sss.webp' %}" alt="Our Vision">
+                <h3>Our Vision</h3>
+            </div>
+            <div class="about-back">
+                <h3>Our Vision</h3>
+                <p>
+                    To become the leading IT education hub in Asia,
+                    nurturing talent and innovation.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-card">
+        <div class="about-inner">
+            <div class="about-front">
+                <img src="{% static 'img/kkk.webp' %}" alt="Our Community">
+                <h3>Our Community</h3>
+            </div>
+            <div class="about-back">
+                <h3>Our Community</h3>
+                <p>
+                    We foster a collaborative learning environment
+                    where students thrive and grow together.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section id="achievements">
+    <h2>Our Achievements</h2>
+
+    <div class="achievement-3d-container">
+
+        <!-- Graduates -->
+        <div class="achievement-3d-card">
+            <h3>500+ Graduates</h3>
+            <ul>
+                <li>Placed in Google, Microsoft, Amazon</li>
+                <li>Full-stack developers worldwide</li>
+                <li>Working in Japan, Korea & Europe</li>
+                <li>High-paying IT careers</li>
+                <li>Industry-ready professionals</li>
+                <li>Strong problem-solving skills</li>
+                <li>Real-world project experience</li>
+                <li>Startup founders & freelancers</li>
+                <li>Certified IT specialists</li>
+                <li>Continuous alumni support</li>
+            </ul>
+        </div>
+
+        <!-- Projects -->
+        <div class="achievement-3d-card">
+            <h3>100+ Projects</h3>
+            <ul>
+                <li>Real-world web applications</li>
+                <li>Python & Django projects</li>
+                <li>AI & Machine Learning systems</li>
+                <li>Data Science dashboards</li>
+                <li>Mobile App Development</li>
+                <li>Live deployment experience</li>
+                <li>Team collaboration projects</li>
+                <li>Git & version control mastery</li>
+                <li>Client-based assignments</li>
+                <li>Portfolio-ready projects</li>
+            </ul>
+        </div>
+
+        <!-- Industry Partners -->
+        <div class="achievement-3d-card">
+            <h3>50+ Industry Partners</h3>
+            <ul>
+                <li>Internship opportunities</li>
+                <li>Job placement support</li>
+                <li>Live mentorship programs</li>
+                <li>Guest lectures by experts</li>
+                <li>Real client projects</li>
+                <li>Career counseling sessions</li>
+                <li>Recruitment partnerships</li>
+                <li>Startup incubation support</li>
+                <li>Industry certifications</li>
+                <li>Global networking access</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<script>
+document.querySelectorAll('.achievement-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        btn.classList.toggle('active');
+        content.style.maxHeight = content.style.maxHeight
+            ? null
+            : content.scrollHeight + "px";
+    });
+});
+</script>
+
+{% endblock %}

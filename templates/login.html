@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Student Login{% endblock %}
+
+{% block content %}
+<style>
+.page-wrap {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 20px;
+}
+
+.card {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2a5298;
+}
+
+form input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+form input:focus {
+    border-color: #2a5298;
+    box-shadow: 0 0 0 2px rgba(42,82,152,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2a5298;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1e3c72;
+}
+
+.message {
+    background: #ffecec;
+    color: #d8000c;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.success {
+    background: #e7f9ed;
+    color: #1e7e34;
+}
+
+.footer-link {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.footer-link a {
+    color: #2a5298;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer-link a:hover {
+    text-decoration: underline;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="page-wrap">
+    <div class="card">
+        <h2>Student Login</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+     <form method="POST" action="{% url 'mainWebsiteApp:login' %}">
+  {% csrf_token %}
+
+  <input type="text" name="username" placeholder="Username" required>
+  <input type="password" name="password" placeholder="Password" required>
+
+  <button type="submit">Login</button>
+</form>
+
+
+        <div class="footer-link">
+            <a href="{% url 'mainWebsiteApp:register' %}">Create a new account</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section id="contact-hero">
+    <h2>Himalayan IT College</h2>
+    <p>We are here to help you! Reach out to us anytime.</p>
+</section>
+
+{% if success %}
+    <div style="text-align:center; background:#d4edda; color:#155724; padding:15px; border-radius:8px; margin:20px 0;">
+        ✅ Thank you! Your message has been sent successfully.
+    </div>
+{% endif %}
+
+<section id="contact-container">
+
+    <div class="contact-info box">
+        <h3>Headquarters</h3>
+        <p>Kathmandu, Nepal</p>
+
+        <h3>Phone</h3>
+        <p>(+977) 98671 23456</p>
+
+        <h3>Email</h3>
+        <p>info@himalayanitcollege.edu.np</p>
+
+        <h3>Follow Us</h3>
+
+        <div class="pro-links">
+            <a href="https://www.facebook.com/?locale=ja_JP" target="_blank" data-name="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" data-name="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://jp.linkedin.com/" target="_blank" data-name="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://x.com/" target="_blank" data-name="X / Twitter">
+                <i class="fab fa-x-twitter"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="contact-form box">
+        <h3>Send a Message</h3>
+
+        <!-- ✅ FIXED HERE -->
+        <form method="post" action="{% url 'mainWebsiteApp:contact' %}">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="subject" placeholder="Subject">
+            <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+</section>
+
+<section id="map" class="box">
+    <iframe
+        src="https://www.google.com/maps?q=Kathmandu,Nepal&output=embed"
+        style="width:100%;height:350px;border:0;"
+        allowfullscreen
+        loading="lazy">
+    </iframe>
+</section>
+
+{% endblock %}

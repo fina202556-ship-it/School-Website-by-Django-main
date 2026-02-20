@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Student Life{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= STUDENT LIFE ================= */
+
+.page-section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.page-section h2 {
+    font-size: 36px;
+    color: #003366;
+    margin-bottom: 10px;
+}
+
+.page-section p {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    color: #666;
+    font-size: 16px;
+}
+
+/* ================= GRID ================= */
+
+.student-life-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+/* ================= CARD ================= */
+
+.life-card {
+    position: relative;
+    height: 420px;
+    border-radius: 22px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+    transition: transform 0.4s ease;
+}
+
+.life-card:hover {
+    transform: translateY(-12px);
+}
+
+/* ================= IMAGE ================= */
+
+.life-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.life-card:hover img {
+    transform: scale(1.08);
+}
+
+/* ================= OVERLAY ================= */
+
+.life-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.3),
+        rgba(0,0,0,0.05)
+    );
+}
+
+/* ================= CONTENT ================= */
+
+.life-content {
+    position: absolute;
+    bottom: 0;
+    padding: 30px;
+    color: #ffffff;
+    text-align: left;
+    transform: translateY(140px);
+    transition: transform 0.6s ease;
+}
+
+.life-card:hover .life-content {
+    transform: translateY(0);
+}
+
+.life-content h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.life-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.life-card:hover .life-content p {
+    opacity: 1;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+    .life-card {
+        height: 380px;
+    }
+}
+</style>
+
+<section class="page-section">
+    <div class="box">
+        <h2>Student Life at Himalayan IT College</h2>
+        <p>
+            Student life at Himalayan IT College is more than academics.
+            It is about growth, creativity, teamwork, leadership, and unforgettable experiences.
+        </p>
+    </div>
+
+    <div class="student-life-container">
+
+        <!-- Student Clubs -->
+        <div class="life-card scroll-animate slide-left delay-1">
+            <img src="{% static 'img/club.jpg' %}" alt="Student Clubs">
+            <div class="life-overlay"></div>
+            <div class="life-content">
+                <h3>Student Clubs</h3>
+                <p>
+                    Himalayan IT College offers a variety of student clubs designed to nurture creativity,
+                    leadership, and collaboration. The IT Club focuses on coding, innovation, and technical
+                    skill development. Sports and cultural clubs encourage teamwork, confidence,
+                    communication skills, and personal growth beyond the classroom.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sports -->
+        <div class="life-card scroll-animate delay-2">
+            <img src="{% static 'img/fitness.jpg' %}" alt="Sports & Fitness">
+            <div class="life-overlay"></div>
+            <div class="life-content">
+                <h3>Sports & Fitness</h3>
+                <p>
+                    We believe a healthy body supports a healthy mind.
+                    Students actively participate in football, basketball, cricket,
+                    badminton, and indoor games. Regular sports activities build
+                    discipline, teamwork, leadership, and overall physical well-being.
+                </p>
+            </div>
+        </div>
+
+        <!-- Events -->
+        <div class="life-card scroll-animate slide-right delay-3">
+            <img src="{% static 'img/event.jpg' %}" alt="Events & Festivals">
+            <div class="life-overlay"></div>
+            <div class="life-content">
+                <h3>Events & Festivals</h3>
+                <p>
+                    The campus remains lively with cultural festivals, technical events,
+                    hackathons, workshops, and student-led programs throughout the year.
+                    These events help students showcase talents, gain confidence,
+                    and create unforgettable memories.
+                </p>
+            </div>
+        </div>
+
+        <!-- Library -->
+        <div class="life-card scroll-animate slide-left delay-1">
+            <img src="{% static 'img/libery.jpg' %}" alt="Library & Learning">
+            <div class="life-overlay"></div>
+            <div class="life-content">
+                <h3>Library & Learning</h3>
+                <p>
+                    Our library provides a peaceful and focused learning environment
+                    with modern textbooks, reference materials, and digital resources.
+                    It supports research, self-study, and collaborative learning
+                    essential for academic excellence.
+                </p>
+            </div>
+        </div>
+
+        <!-- Campus -->
+        <div class="life-card scroll-animate delay-2">
+            <img src="{% static 'img/sampus.jpg' %}" alt="Campus Environment">
+            <div class="life-overlay"></div>
+            <div class="life-content">
+                <h3>Campus Environment</h3>
+                <p>
+                    Himalayan IT College offers a friendly, safe, and inclusive campus.
+                    Students from diverse backgrounds learn and grow together,
+                    forming strong friendships and professional networks
+                    that last beyond graduation.
+                </p>
+            </div>
+        </div>
+
+        <!-- Workshops -->
+        <div class="life-card scroll-animate slide-right delay-3">
+            <img src="{% static 'img/seminar.jpg' %}" alt="Workshops & Seminars">
+            <div class="life-overlay"></div>
+            <div class="life-content">
+                <h3>Workshops & Seminars</h3>
+                <p>
+                    Regular workshops, seminars, and guest lectures expose students
+                    to real-world industry knowledge. Professionals and experts
+                    share practical insights, technical skills, and career guidance
+                    to prepare students for future challenges.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

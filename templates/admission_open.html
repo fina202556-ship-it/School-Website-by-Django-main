@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admissions 2026 | Himalayan IT College{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/admission.css' %}">
+
+<!-- ================= HERO BANNER ================= -->
+<section class="admission-hero">
+    <div class="hero-overlay">
+        <h1>Admissions Open 2026</h1>
+        <p>Himalayan IT College</p>
+        <span class="iso">ISO 9001:2008 Certified Institution</span>
+    </div>
+</section>
+
+<section class="page-section admission-page">
+
+<!-- ================= QUICK INFO ================= -->
+<div class="quick-info">
+    <span>Arts</span>
+    <span>Science</span>
+    <span>Commerce</span>
+    <span>Management</span>
+    <span>Engineering</span>
+    <span>Education</span>
+    <span>Law</span>
+    <span>Nursing</span>
+    <span>Agriculture</span>
+</div>
+
+<!-- ================= APPLY FORM ================= -->
+<div class="info-box apply-form">
+    <h2>Admission 2026 – Apply Now</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-grid">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="E-mail ID" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <input type="text" name="city" placeholder="City">
+
+            <select name="discipline">
+                <option>Select Discipline</option>
+                <option>Arts</option>
+                <option>Science</option>
+                <option>Commerce</option>
+                <option>Management</option>
+                <option>Engineering</option>
+                <option>Education</option>
+                <option>Law</option>
+                <option>Nursing</option>
+                <option>Agriculture</option>
+            </select>
+
+            <select name="course">
+                <option>Select Course</option>
+                <option>BCA</option>
+                <option>BSc IT</option>
+                <option>BTech</option>
+                <option>MCA</option>
+                <option>MBA</option>
+                <option>Diploma Programs</option>
+            </select>
+        </div>
+
+        <button type="submit" class="apply-btn-3d">
+            <span>🚀 Apply Now</span>
+        </button>
+    </form>
+</div>
+
+<!-- ================= INTRO ================= -->
+<div class="info-box">
+    <h2>Welcome to Himalayan IT College</h2>
+    <p>
+        Himalayan IT College is one of the fastest-growing and most innovative institutions,
+        offering career-oriented undergraduate and postgraduate programs for the 2025–26 academic session.
+    </p>
+    <p>
+        Our curriculum is approved by relevant academic bodies and designed to meet modern industry standards,
+        ensuring students gain both theoretical knowledge and practical skills.
+    </p>
+</div>
+
+<!-- ================= COURSES TABLE ================= -->
+<div class="info-box">
+    <h3>Courses Offered (2025–26)</h3>
+    <table class="info-table">
+        <tr>
+            <th>Course</th>
+            <th>Eligibility</th>
+            <th>Duration</th>
+        </tr>
+        <tr><td>Diploma Civil</td><td>10th</td><td>3 Years</td></tr>
+        <tr><td>Diploma Pharmacy</td><td>12th (PCB/PCM)</td><td>2 Years</td></tr>
+        <tr><td>B.Pharmacy</td><td>D.Pharmacy</td><td>4 Years</td></tr>
+        <tr><td>B.Sc (IT / CS)</td><td>12th (Science)</td><td>3 Years</td></tr>
+        <tr><td>B.Com</td><td>12th (Commerce)</td><td>3 Years</td></tr>
+        <tr><td>B.Tech</td><td>12th (PCM)</td><td>4 Years</td></tr>
+        <tr><td>BA LLB</td><td>12th (Any Stream)</td><td>5 Years</td></tr>
+        <tr><td>MBA</td><td>Bachelor Degree</td><td>2 Years</td></tr>
+        <tr><td>MCA</td><td>Bachelor Degree</td><td>2 Years</td></tr>
+        <tr><td>B.Sc Nursing</td><td>12th (PCB)</td><td>4 Years</td></tr>
+    </table>
+</div>
+
+<!-- ================= GUIDEBOOK ================= -->
+<div class="info-box action-box">
+    <h3>Admissions Guidebook 2026</h3>
+    <p>
+        Download the official admission guidebook to understand the application process,
+        eligibility, and important dates.
+    </p>
+    <a href="{% static 'pdf/Himalayan_IT_College_Admission_Guidebook_2026.pdf' %}"
+       class="apply-btn"
+       download>
+       Download Guidebook (PDF)
+    </a>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="info-box contact-box">
+    <h3>Contact Us</h3>
+    <p><strong>Himalayan IT College</strong></p>
+    <p>📍 Kathmandu, Nepal</p>
+    <p>📞 +91-78279-73851 / +91-7620-200-400</p>
+    <p>✉️ admission@himalayanitcollege.edu.np</p>
+</div>
+
+<!-- ================= FOOT NOTE ================= -->
+<div class="disclaimer">
+    <p>© 2012–2026 Himalayan IT College. All Rights Reserved.</p>
+    <p>Disclaimer | Privacy Policy | Terms & Conditions</p>
+</div>
+
+<div class="contact-bar">
+    <p>📞 Mob / WhatsApp: <strong>+91-78279-73851</strong>, <strong>+91-7620-200-400</strong></p>
+    <p>✉️ Email: <strong>admission@himalayanitcollege.edu</strong></p>
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Annual Sports Day | Himalayan IT College{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/sports.css' %}">
+
+<!-- ================= HERO BANNER ================= -->
+<section class="sports-hero"
+style="background-image:url('{% static 'img/sports3.jpg' %}');">
+    <div class="hero-overlay">
+        <h1>Annual Sports Day 2026</h1>
+        <p>Himalayan IT College</p>
+    </div>
+</section>
+
+<section class="sports-page">
+
+<!-- ================= INTRO ================= -->
+<div class="info-box">
+    <h2>A Grand Celebration of Energy, Unity & Excellence</h2>
+    <p>
+        Himalayan IT College successfully organized its <strong>Annual Sports Day</strong>,
+        marking a vibrant celebration of physical fitness, teamwork, and student spirit.
+        The event brought together students, faculty members, and staff in an atmosphere
+        filled with enthusiasm, discipline, and healthy competition.
+    </p>
+
+    <p>
+        Sports Day at Himalayan IT College is not just about winning medals—it is about
+        building confidence, leadership, resilience, and lifelong values that complement
+        academic excellence.
+    </p>
+</div>
+
+<!-- ================= COLLEGE VALUES ================= -->
+<div class="info-box">
+    <h3>Our Core Values in Action</h3>
+    <p>
+        The Sports Day reflects Himalayan IT College’s core values of
+        <strong>Discipline, Teamwork, and Innovation</strong>.
+        Through structured competitions and inclusive participation,
+        students learn the importance of fair play, collaboration,
+        and continuous self-improvement.
+    </p>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<div class="info-box">
+    <h3>Sports Day Events</h3>
+    <ul class="highlight-list">
+        <li>Track & Field Events (100m, 200m, Relay Races)</li>
+        <li>Football & Cricket Tournaments</li>
+        <li>Indoor Games: Chess, Carrom & Table Tennis</li>
+        <li>March Past & Opening Ceremony</li>
+        <li>Award Distribution & Closing Ceremony</li>
+    </ul>
+</div>
+
+<!-- ================= PHOTO GALLERY ================= -->
+<div class="info-box">
+    <h3>Moments from Sports Day</h3>
+    <p>
+        Students gave their best performance across various events,
+        showcasing determination, teamwork, and sportsmanship.
+        These moments capture the true spirit of Himalayan IT College.
+    </p>
+
+    <div class="sports-gallery">
+        <img src="{% static 'img/sport.jpg' %}">
+        <img src="{% static 'img/sports3.jpg' %}">
+        <img src="{% static 'img/sport.jpg' %}">
+        <img src="{% static 'img/sports3.jpg' %}">
+        <img src="{% static 'img/sport.jpg' %}">
+        <img src="{% static 'img/sports3.jpg' %}">
+    </div>
+</div>
+
+<!-- ================= LEADERSHIP MESSAGE ================= -->
+<div class="info-box">
+    <h3>Message from the College Leadership</h3>
+    <p>
+        “At Himalayan IT College, we strongly believe that education goes beyond classrooms.
+        Sports and co-curricular activities play a crucial role in shaping confident,
+        responsible, and capable individuals ready to face real-world challenges.”
+    </p>
+
+    <p>
+        “Events like Annual Sports Day help students discover their potential,
+        develop leadership skills, and build strong bonds within the college community.”
+    </p>
+</div>
+
+<!-- ================= FUTURE VISION ================= -->
+<div class="info-box">
+    <h3>Looking Ahead</h3>
+    <p>
+        Himalayan IT College continues to invest in student development through
+        upgraded sports facilities, expanded extracurricular programs,
+        and modern infrastructure. Future plans include inter-college tournaments,
+        advanced training programs, and greater student participation at national levels.
+    </p>
+</div>
+
+<!-- ================= CTA SECTION ================= -->
+<div class="info-box cta-box">
+    <h3>Learn More About Student Life at Himalayan IT College</h3>
+    <p>
+        We welcome students and parents who wish to learn more about
+        our academic programs, campus life, and extracurricular activities.
+    </p>
+
+    <div class="cta-buttons">
+        <a href="#" class="btn-glass">Visit Campus</a>
+        <a href="#" class="btn-glass">Apply Now</a>
+        <a href="#" class="btn-glass">Contact Us</a>
+        <a href="#" class="btn-outline">View Full PDF</a>
+    </div>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="info-box">
+    <h3>Contact Information</h3>
+    <p><strong>Phone:</strong> 09041715777</p>
+    <p><strong>Email:</strong> info@himalayanitcollege.edu.np</p>
+</div>
+
+</section>
+
+{% endblock %}
